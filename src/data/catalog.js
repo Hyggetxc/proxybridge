@@ -1,0 +1,185 @@
+(function () {
+  window.ProxyBridgeCatalog = {
+    desktop: [
+      {
+        id: "codex",
+        label: "Codex",
+        description: "OpenAI Codex 桌面应用",
+        defaultSelected: true,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*Codex*"],
+          windows: ["*Codex*.exe"],
+        },
+      },
+      {
+        id: "cursor",
+        label: "Cursor",
+        description: "常见 AI 编程编辑器",
+        defaultSelected: true,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*Cursor*"],
+          windows: ["*Cursor*.exe"],
+        },
+      },
+      {
+        id: "vscode",
+        label: "VS Code",
+        description: "适合 Copilot / AI 插件协作",
+        defaultSelected: true,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*Code*"],
+          windows: ["*Code*.exe"],
+        },
+      },
+      {
+        id: "claude-desktop",
+        label: "Claude Desktop",
+        description: "Anthropic 桌面应用",
+        defaultSelected: true,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*Claude*"],
+          windows: ["*Claude*.exe"],
+        },
+      },
+      {
+        id: "chatgpt-desktop",
+        label: "ChatGPT Desktop",
+        description: "OpenAI 桌面应用",
+        defaultSelected: true,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*ChatGPT*"],
+          windows: ["*ChatGPT*.exe"],
+        },
+      },
+      {
+        id: "windsurf",
+        label: "Windsurf",
+        description: "可选，默认不勾",
+        defaultSelected: false,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*Windsurf*"],
+          windows: ["*Windsurf*.exe"],
+        },
+      },
+      {
+        id: "zed",
+        label: "Zed",
+        description: "可选，默认不勾",
+        defaultSelected: false,
+        ruleType: "PROCESS-NAME-WILDCARD",
+        rules: {
+          macos: ["*Zed*"],
+          windows: ["*Zed*.exe"],
+        },
+      },
+    ],
+    web: [
+      {
+        id: "chatgpt",
+        label: "ChatGPT",
+        description: "chatgpt.com 与网页端 OpenAI 使用场景",
+        defaultSelected: true,
+        rules: [
+          { type: "DOMAIN-SUFFIX", value: "chatgpt.com" },
+          { type: "DOMAIN-SUFFIX", value: "openai.com" },
+        ],
+      },
+      {
+        id: "openai-api",
+        label: "OpenAI API",
+        description: "api.openai.com 等接口访问",
+        defaultSelected: true,
+        rules: [{ type: "DOMAIN", value: "api.openai.com" }],
+      },
+      {
+        id: "claude",
+        label: "Claude",
+        description: "claude.ai 网页访问",
+        defaultSelected: true,
+        rules: [{ type: "DOMAIN", value: "claude.ai" }],
+      },
+      {
+        id: "anthropic-api",
+        label: "Anthropic API",
+        description: "Anthropic API 域名",
+        defaultSelected: true,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "anthropic.com" }],
+      },
+      {
+        id: "gemini",
+        label: "Gemini",
+        description: "Google Gemini 网页与常见 AI 访问",
+        defaultSelected: true,
+        rules: [
+          { type: "DOMAIN", value: "gemini.google.com" },
+          { type: "DOMAIN", value: "generativelanguage.googleapis.com" },
+        ],
+      },
+      {
+        id: "perplexity",
+        label: "Perplexity",
+        description: "Perplexity 网页访问",
+        defaultSelected: true,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "perplexity.ai" }],
+      },
+      {
+        id: "openrouter",
+        label: "OpenRouter",
+        description: "可选的 AI API 聚合服务",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "openrouter.ai" }],
+      },
+      {
+        id: "huggingface",
+        label: "Hugging Face",
+        description: "模型与推理服务站点",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "huggingface.co" }],
+      },
+      {
+        id: "replicate",
+        label: "Replicate",
+        description: "推理 API 与模型站点",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "replicate.com" }],
+      },
+    ],
+    dev: [
+      {
+        id: "github-copilot",
+        label: "GitHub Copilot",
+        description: "适合 Copilot Chat / Completion 场景",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "githubcopilot.com" }],
+      },
+      {
+        id: "openrouter-dev",
+        label: "OpenRouter",
+        description: "开发工具侧复用 OpenRouter",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "openrouter.ai" }],
+      },
+      {
+        id: "huggingface-dev",
+        label: "Hugging Face",
+        description: "开发工具侧复用 Hugging Face",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "huggingface.co" }],
+      },
+      {
+        id: "replicate-dev",
+        label: "Replicate",
+        description: "开发工具侧复用 Replicate",
+        defaultSelected: false,
+        rules: [{ type: "DOMAIN-SUFFIX", value: "replicate.com" }],
+      },
+    ],
+    forcedTargets: [{ type: "DOMAIN", value: "www.ipipseek.com", target: "AI_TOOLS" }],
+  };
+})();

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProxyBridge | 导入代理配置，生成 Clash Verge YAML</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ProxyBridge</p>
+          <h1 class="brand-title" data-i18n="brand.title">代理桥</h1>
+        </div>
+        <nav class="topbar-nav">
+          <button class="nav-link" type="button" data-step-target="import" data-i18n="nav.import">导入配置</button>
+          <button class="nav-link" type="button" data-step-target="routing" data-i18n="nav.routing">代理范围</button>
+          <button class="nav-link" type="button" data-step-target="export" data-i18n="nav.export">导出 YAML</button>
+          <button class="nav-link" type="button" data-step-target="guide" data-i18n="nav.guide">导入教程</button>
+        </nav>
+      </header>
+
+      <main class="main-layout">
+        <section class="hero panel">
+          <div class="hero-content">
+            <div class="hero-copy-block">
+              <p class="eyebrow" data-i18n="hero.kicker">本地处理，不上传你的代理配置</p>
+              <h2>
+                导入Socks5配置，一键生成
+                <a
+                  class="inline-link"
+                  href="https://github.com/clash-verge-rev/clash-verge-rev"
+                  target="_blank"
+                  rel="noreferrer"
+                >Clash</a>
+                配置文件
+              </h2>
+              <p class="hero-copy" data-i18n="hero.description">
+                粘贴供应商给你的链接或参数，校对解析结果，勾选你要走代理的 AI 工具，然后下载本地 .yaml 文件。
+              </p>
+              <p class="hero-inline-points">
+                <span data-i18n="trust.local">本地解析</span>
+                <span class="divider">/</span>
+                <span data-i18n="trust.correction">双栏纠偏</span>
+                <span class="divider">/</span>
+                <span data-i18n="trust.yaml">本地 YAML 下载</span>
+              </p>
+            </div>
+            <aside class="hero-visual" aria-label="ProxyBridge flow preview">
+              <div class="hero-terminal">
+                <div class="hero-terminal-bar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="hero-terminal-body">
+                  <p class="hero-terminal-title">ProxyBridge Pipeline</p>
+                  <pre>socks5://&lt;代理账号&gt;:&lt;代理密码&gt;@203.0.113.10:12001#sample-node
+   ↓ 解析
+代理地址: 203.0.113.10
+代理端口: 12001
+UDP: 关闭
+   ↓ 生成规则
+AI 工具 -> PROXY
+验证站点 -> PROXY
+   ↓ 导出
+proxybridge-clash-verge.yaml</pre>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="workflow-shell panel">
+          <div class="workflow-head">
+            <div>
+              <p class="section-kicker" data-i18n="workflow.kicker">Workflow</p>
+              <h3 data-i18n="workflow.title">按步骤完成配置生成</h3>
+            </div>
+            <p class="section-note" data-i18n="workflow.note">当前只显示一个步骤，完成后切到下一步，不再需要长页面滚动。</p>
+          </div>
+
+          <div class="step-tabs" role="tablist" aria-label="ProxyBridge steps">
+            <button class="step-tab active" type="button" role="tab" aria-selected="true" data-step-target="import">
+              <span class="step-index">01</span>
+              <span class="step-meta">
+                <strong data-i18n="nav.import">导入配置</strong>
+                <small data-i18n="stepTabs.import">解析并纠偏</small>
+              </span>
+            </button>
+            <button class="step-tab" type="button" role="tab" aria-selected="false" data-step-target="routing">
+              <span class="step-index">02</span>
+              <span class="step-meta">
+                <strong data-i18n="nav.routing">代理范围</strong>
+                <small data-i18n="stepTabs.routing">系统与勾选项</small>
+              </span>
+            </button>
+            <button class="step-tab" type="button" role="tab" aria-selected="false" data-step-target="export">
+              <span class="step-index">03</span>
+              <span class="step-meta">
+                <strong data-i18n="nav.export">导出 YAML</strong>
+                <small data-i18n="stepTabs.export">预览并下载</small>
+              </span>
+            </button>
+            <button class="step-tab" type="button" role="tab" aria-selected="false" data-step-target="guide">
+              <span class="step-index">04</span>
+              <span class="step-meta">
+                <strong data-i18n="nav.guide">导入教程</strong>
+                <small data-i18n="stepTabs.guide">导入与验证</small>
+              </span>
+            </button>
+          </div>
+
+          <section id="import" class="step-panel active" data-step-panel="import">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker" data-i18n="sections.import.kicker">Step 1</p>
+                <h3 data-i18n="sections.import.title">原始输入 + 解析结果双栏</h3>
+              </div>
+              <p class="section-note" data-i18n="sections.import.note">左侧贴原始内容，右侧直接修正字段，所见即所得。</p>
+            </div>
+
+            <div class="import-grid">
+              <div class="input-card input-card-flex">
+                <div class="card-head">
+                  <h4 data-i18n="import.raw.title">原始输入</h4>
+                  <div class="inline-actions">
+                    <button id="fill-sample" class="text-button" type="button" data-i18n="import.raw.sample">填入示例</button>
+                    <button id="clear-raw" class="text-button" type="button" data-i18n="import.raw.clear">清空</button>
+                  </div>
+                </div>
+                <textarea
+                  id="raw-input"
+                  class="raw-textarea"
+                  spellcheck="false"
+                  data-i18n-placeholder="import.raw.placeholder"
+                  placeholder="支持 socks://BASE64...?remarks=...&#10;支持 socks://user:pass@host:port&#10;支持 代理地址/端口/账号/密码 文本"
+                ></textarea>
+                <div class="status-wrap status-wrap-bottom">
+                  <span id="parse-badge" class="badge badge-neutral" data-i18n="status.empty">等待输入</span>
+                  <p id="parse-message" class="status-message" data-i18n="status.emptyMessage">粘贴配置后会自动识别格式并显示解析状态。</p>
+                </div>
+              </div>
+
+              <div class="input-card input-card-flex">
+                <div class="card-head">
+                  <h4 data-i18n="import.normalized.title">解析结果</h4>
+                  <span class="caption" data-i18n="import.normalized.caption">支持手动修正</span>
+                </div>
+                <form id="normalized-form" class="normalized-stack">
+                  <div class="field-grid compact-grid normalized-grid">
+                    <label class="field field-name">
+                      <span data-i18n="fields.name">IP 备注</span>
+                      <input id="field-name" name="name" type="text" />
+                    </label>
+                    <label class="field field-type">
+                      <span data-i18n="fields.type">协议类型</span>
+                      <input id="field-type" name="type" type="text" value="S5" readonly />
+                    </label>
+                  <label class="field field-toggle field-udp-row">
+                    <span data-i18n="fields.udp">UDP 转发</span>
+                    <span class="switch">
+                      <input id="field-udp" name="udp" type="checkbox" />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+
+                    <label class="field field-server">
+                      <span data-i18n="fields.server">代理地址</span>
+                      <input id="field-server" name="server" type="text" />
+                    </label>
+                    <label class="field field-port">
+                      <span data-i18n="fields.port">代理端口</span>
+                      <input id="field-port" name="port" type="number" min="1" max="65535" />
+                    </label>
+
+                    <label class="field field-user">
+                      <span data-i18n="fields.username">代理账号</span>
+                      <input id="field-username" name="username" type="text" />
+                    </label>
+                    <label class="field field-password">
+                      <span data-i18n="fields.password">代理密码</span>
+                      <input id="field-password" name="password" type="text" />
+                    </label>
+                  </div>
+                </form>
+                <p class="helper-text helper-text-bottom" data-i18n="fields.udpHint">
+                  常见 AI 网页、API 和桌面应用场景不需要 UDP。只有服务商明确支持 UDP，或你有已知 UDP 场景时再开启。
+                </p>
+              </div>
+            </div>
+            <div class="step-footer">
+              <div class="step-footer-meta" id="step-import-meta" data-i18n="stepFooter.importMeta">先把代理配置解析完整，再进入规则设置。</div>
+              <button class="button primary" type="button" data-step-next="routing" data-i18n="actions.toStep2">继续到 Step 2</button>
+            </div>
+          </section>
+
+          <section id="routing" class="step-panel" data-step-panel="routing" hidden>
+            <div class="section-head">
+              <div>
+                <p class="section-kicker" data-i18n="sections.routing.kicker">Step 2</p>
+                <h3 data-i18n="sections.routing.title">系统与代理范围</h3>
+              </div>
+              <p class="section-note" data-i18n="sections.routing.note">桌面应用规则按操作系统生成，网站与 API 规则跨平台通用。</p>
+            </div>
+
+            <div class="routing-panel">
+              <section class="routing-section">
+                <h4 data-i18n="routing.os.title">你的电脑系统</h4>
+                <div class="choice-list">
+                  <label class="selection-option choice-card selected">
+                    <input type="radio" name="os" value="macos" checked />
+                    <span class="option-label">macOS</span>
+                  </label>
+                  <label class="selection-option choice-card">
+                    <input type="radio" name="os" value="windows" />
+                    <span class="option-label">Windows</span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="routing-section">
+                <h4 data-i18n="routing.mode.title">代理范围</h4>
+                <div class="mode-list">
+                  <label class="selection-option mode-card">
+                    <input type="radio" name="mode" value="global" />
+                    <span class="option-label" data-i18n="routing.mode.global.title">全局代理</span>
+                  </label>
+                  <label class="selection-option mode-card selected">
+                    <input type="radio" name="mode" value="recommended" checked />
+                    <span class="option-label" data-i18n="routing.mode.recommended.title">AI / 编程推荐</span>
+                  </label>
+                  <label class="selection-option mode-card">
+                    <input type="radio" name="mode" value="custom" />
+                    <span class="option-label" data-i18n="routing.mode.custom.title">自定义</span>
+                  </label>
+                </div>
+              </section>
+
+              <div id="routing-dynamic-area" class="routing-dynamic-area">
+                <div id="routing-global-note" class="routing-global-note" hidden>
+                  <p class="helper-text routing-helper" data-i18n="routing.globalHint">
+                    当前为全局代理模式，所有未命中的流量也会走代理，因此无需继续勾选桌面应用、AI 网站或开发工具。
+                  </p>
+                </div>
+                <div id="selection-groups" class="selection-groups" hidden></div>
+              </div>
+
+              <p class="helper-text routing-helper" data-i18n="routing.hiddenHint">
+                系统会自动把 www.ipipseek.com 加入代理验证通道，用于导入后确认当前出口 IP。
+              </p>
+            </div>
+            <div class="step-footer">
+              <button class="button ghost" type="button" data-step-prev="import" data-i18n="actions.backToStep1">返回 Step 1</button>
+              <button class="button primary" type="button" data-step-next="export" data-i18n="actions.toStep3">继续到 Step 3</button>
+            </div>
+          </section>
+
+          <section id="export" class="step-panel" data-step-panel="export" hidden>
+            <div class="section-head">
+              <div>
+                <p class="section-kicker" data-i18n="sections.export.kicker">Step 3</p>
+                <h3>
+                  导出
+                  <a
+                    class="inline-link"
+                    href="https://github.com/clash-verge-rev/clash-verge-rev"
+                    target="_blank"
+                    rel="noreferrer"
+                  >Clash Verge Rev</a>
+                  本地 YAML
+                </h3>
+              </div>
+              <p class="section-note" data-i18n="sections.export.note">先预览，再复制或下载本地 .yaml 文件。</p>
+            </div>
+
+            <div class="export-layout">
+              <aside class="summary-card">
+                <h4 data-i18n="export.summary.title">配置概览</h4>
+                <div id="summary-list" class="summary-list"></div>
+                <div class="export-actions">
+                  <button id="copy-yaml" type="button" class="button ghost" data-i18n="export.actions.copy">复制 YAML</button>
+                  <button id="download-yaml" type="button" class="button primary" data-i18n="export.actions.download">下载 .yaml</button>
+                </div>
+              </aside>
+              <div class="preview-card">
+                <div class="card-head">
+                  <h4 data-i18n="export.preview.title">YAML 预览</h4>
+                  <span id="validation-badge" class="badge badge-neutral" data-i18n="export.preview.invalid">待补全必填字段</span>
+                </div>
+                <pre id="yaml-preview" class="yaml-preview"></pre>
+              </div>
+            </div>
+            <div class="step-footer">
+              <button class="button ghost" type="button" data-step-prev="routing" data-i18n="actions.backToStep2">返回 Step 2</button>
+              <button class="button primary" type="button" data-step-next="guide" data-i18n="actions.toStep4">继续到 Step 4</button>
+            </div>
+          </section>
+
+          <section id="guide" class="step-panel" data-step-panel="guide" hidden>
+            <div class="section-head">
+              <div>
+                <p class="section-kicker" data-i18n="sections.guide.kicker">Step 4</p>
+                <h3 data-i18n="sections.guide.title">导入与验证教程</h3>
+              </div>
+              <p class="section-note" data-i18n="sections.guide.note">导入 -> 启用 -> 验证 -> 排查，形成完整闭环。</p>
+            </div>
+
+            <div id="guide-grid" class="guide-grid"></div>
+            <div class="step-footer">
+              <button class="button ghost" type="button" data-step-prev="export" data-i18n="actions.backToStep3">返回 Step 3</button>
+              <button class="button primary" type="button" data-step-target="import" data-i18n="actions.restart">回到 Step 1 重新生成</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./src/data/messages.js"></script>
+    <script src="./src/data/catalog.js"></script>
+    <script src="./src/lib/parser.js"></script>
+    <script src="./src/lib/yaml.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
