@@ -4,6 +4,10 @@
 
 ProxyBridge 是一个本地优先的静态前端工具，面向 AI 与编程场景，把供应商提供的 Socks5 / SOCKS 配置解析、纠偏、规则化后，导出为可导入 Clash Verge Rev 的本地 YAML 文件。
 
+## 在线访问
+
+[https://hyggetxc.github.io/proxybridge/](https://hyggetxc.github.io/proxybridge/)
+
 ## 功能
 
 - 支持 3 类输入
@@ -68,4 +72,3 @@ http://127.0.0.1:4173
 
 - Clash Verge Rev: [github.com/clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - OpenSpec change: [`openspec/changes/init-proxy-config-builder`](./openspec/changes/init-proxy-config-builder)
-
